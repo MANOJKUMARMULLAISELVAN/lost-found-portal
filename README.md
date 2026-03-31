@@ -1,5 +1,7 @@
 # 🔍 Lost & Found Portal
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/MANOJKUMARMULLAISELVAN/lost-found-portal)
+
 A full-stack Lost and Found web application built with React, Node.js/Express, and MongoDB.
 
 ## Features

@@ -1,0 +1,16 @@
+services:
+  # Backend and Frontend together as a monolithic app
+  - type: web
+    name: lost-found-portal
+    runtime: node
+    buildCommand: "npm install && cd frontend && npm install && npm run build && cd ../backend && npm install"
+    startCommand: "cd backend && node server.js"
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false # Set this in Render Dashboard
+      - key: JWT_SECRET
+        sync: false # Set this in Render Dashboard
+      - key: FRONTEND_URL
+        value: https://lost-found-portal.onrender.com
