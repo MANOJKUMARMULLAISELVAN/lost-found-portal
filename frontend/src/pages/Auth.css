@@ -1,0 +1,254 @@
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 80px);
+  padding: 20px;
+}
+
+.auth-box {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 40px rgba(31, 38, 135, 0.2);
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 900px;
+  min-height: 550px;
+  display: flex;
+  transition: all 0.5s ease-in-out;
+}
+
+.auth-forms-container {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  transition: all 0.6s ease-in-out;
+  left: 0;
+  width: 50%;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.auth-box.right-panel-active .auth-forms-container {
+  transform: translateX(100%);
+}
+
+.auth-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 0 40px;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  width: 100%;
+  text-align: center;
+  transition: all 0.6s ease-in-out;
+}
+
+.auth-form h2 {
+  font-size: 2rem;
+  margin-bottom: 25px;
+  color: var(--text-primary);
+}
+
+/* Sign in Form */
+.sign-in-container {
+  left: 0;
+  width: 100%;
+  z-index: 2;
+  opacity: 1;
+}
+
+.auth-box.right-panel-active .sign-in-container {
+  transform: translateX(100%);
+  opacity: 0;
+  z-index: 1;
+}
+
+/* Sign up Form */
+.sign-up-container {
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  z-index: 1;
+  transform: translateX(-100%);
+}
+
+.auth-box.right-panel-active .sign-up-container {
+  transform: translateX(0);
+  opacity: 1;
+  z-index: 5;
+}
+
+/* Auth Overlay sliding panel */
+.auth-overlay-container {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  transition: transform 0.6s ease-in-out;
+  z-index: 100;
+}
+
+.auth-box.right-panel-active .auth-overlay-container {
+  transform: translateX(-100%);
+}
+
+.auth-overlay {
+  background: linear-gradient(135deg, rgba(167,139,250,0.4), rgba(59,130,246,0.4));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff;
+  position: relative;
+  left: -100%;
+  height: 100%;
+  width: 200%;
+  transform: translateX(0);
+  transition: transform 0.6s ease-in-out;
+}
+
+.auth-box.right-panel-active .auth-overlay {
+  transform: translateX(50%);
+}
+
+.overlay-panel {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 0 40px;
+  text-align: center;
+  top: 0;
+  height: 100%;
+  width: 50%;
+  transform: translateX(0);
+  transition: transform 0.6s ease-in-out;
+}
+
+.overlay-panel h1 {
+  font-size: 2.5rem;
+  color: white;
+  margin-bottom: 20px;
+}
+
+.overlay-panel p {
+  font-size: 1.1rem;
+  font-weight: 300;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.overlay-left {
+  transform: translateX(-20%);
+}
+
+.auth-box.right-panel-active .overlay-left {
+  transform: translateX(0);
+}
+
+.overlay-right {
+  right: 0;
+  transform: translateX(0);
+}
+
+.auth-box.right-panel-active .overlay-right {
+  transform: translateX(20%);
+}
+
+.ghost-btn {
+  background-color: transparent;
+  border: 2px solid white;
+  color: white;
+  font-weight: bold;
+  padding: 12px 30px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+}
+
+.ghost-btn:hover {
+  background: white;
+  color: var(--accent);
+}
+
+/* Mobile Fallback - stack them instead of sliding */
+@media (max-width: 768px) {
+  .auth-box {
+    flex-direction: column;
+    min-height: 800px;
+  }
+  .auth-forms-container, 
+  .auth-overlay-container {
+    width: 100%;
+    position: relative;
+    left: 0;
+  }
+  .auth-forms-container {
+    height: 60%;
+    order: 2;
+  }
+  .auth-overlay-container {
+    height: 40%;
+    order: 1;
+  }
+  .auth-overlay {
+    width: 100%;
+    left: 0;
+  }
+  .overlay-panel {
+    width: 100%;
+  }
+  /* On mobile we just hide the inactive ones and no sliding */
+  .auth-box .sign-in-container {
+    opacity: 1; transform: none; z-index: 10;
+  }
+  .auth-box .sign-up-container {
+    opacity: 0; transform: none; z-index: -1; pointer-events: none; display:none;
+  }
+  .auth-box.right-panel-active .sign-in-container {
+    opacity: 0; transform: none; z-index: -1; pointer-events: none; display:none;
+  }
+  .auth-box.right-panel-active .sign-up-container {
+    opacity: 1; transform: none; z-index: 10; display:flex;
+  }
+  .auth-box.right-panel-active .auth-forms-container,
+  .auth-box.right-panel-active .auth-overlay-container,
+  .auth-box.right-panel-active .auth-overlay {
+    transform: none;
+  }
+}
+
+/* Glassmorphism overrides for auth form inputs */
+.auth-form .neu-input {
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: none;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(5px);
+  color: var(--text-primary);
+}
+.auth-form .neu-input::placeholder {
+  color: rgba(45, 55, 72, 0.7);
+}
+.auth-form h2 {
+  color: var(--text-primary);
+  text-shadow: 0 2px 4px rgba(255,255,255,0.3);
+}
+.auth-form .neu-btn.primary {
+  background: linear-gradient(135deg, rgba(255,255,255,0.4), rgba(255,255,255,0.1));
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  color: var(--text-primary);
+}
+.auth-form .neu-btn.primary:hover {
+  background: rgba(255,255,255,0.6);
+}
